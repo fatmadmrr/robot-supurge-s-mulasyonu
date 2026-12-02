@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Slider?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+
+<BorderPane style="-fx-background-color: #1a222d;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.vacuum.sim.controller.HelloController">
+    <top>
+        <HBox alignment="CENTER_RIGHT" spacing="10.0" style="-fx-padding: 15 20 0 0;" BorderPane.alignment="CENTER">
+            <Label text="Oda Düzeni:" style="-fx-text-fill: #95a5a6; -fx-font-weight: bold; -fx-font-size: 13px;" />
+            <ChoiceBox fx:id="cbOdaDuzeni" prefWidth="160.0" style="-fx-background-color: #ffffff; -fx-border-color: #bdc3c7; -fx-border-radius: 3; -fx-background-radius: 3; -fx-font-weight: bold;" />
+        </HBox>
+    </top>
+
+    <left>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED"
+                    style="-fx-background-color: #111720; -fx-background: #111720; -fx-border-color: transparent;"
+                    BorderPane.alignment="CENTER">
+            <BorderPane.margin>
+                <Insets bottom="10.0" left="10.0" right="5.0" top="10.0" />
+            </BorderPane.margin>
+            <content>
+                <VBox prefWidth="230.0" spacing="10.0" style="-fx-background-color: #111720; -fx-background-radius: 10;">
+                    <padding>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                    </padding>
+
+                    <VBox spacing="8.0" style="-fx-border-color: #232d3d; -fx-border-radius: 5; -fx-padding: 10;">
+                        <Label text="ARAÇLAR" style="-fx-text-fill: #00a8ff; -fx-font-weight: bold; -fx-font-size: 13px;" />
+                        <Button fx:id="btnKirEkle" maxWidth="1.1797693134862315E308" mnemonicParsing="false" onAction="#handleKirEkle" style="-fx-background-color: #3498db; -fx-text-fill: white;" text="Kir Ekleme Modu" />
+                        <HBox spacing="5.0">
+                            <ToggleButton maxWidth="1.1797693134862315E308" selected="true" style="-fx-background-color: #2c3e50; -fx-text-fill: white;" text="Toz" HBox.hgrow="ALWAYS">
+                                <toggleGroup><ToggleGroup fx:id="tgKirTuru" /></toggleGroup>
+                            </ToggleButton>
+                            <ToggleButton maxWidth="1.1797693134862315E308" style="-fx-background-color: #2c3e50; -fx-text-fill: white;" text="Sıvı" toggleGroup="$tgKirTuru" HBox.hgrow="ALWAYS" />
+                            <ToggleButton maxWidth="1.1797693134862315E308" style="-fx-background-color: #2c3e50; -fx-text-fill: white;" text="Leke" toggleGroup="$tgKirTuru" HBox.hgrow="ALWAYS" />
+                        </HBox>
+                        <Button fx:id="btnMobilyaEkle" maxWidth="1.1797693134862315E308" mnemonicParsing="false" onAction="#handleMobilyaEkle" style="-fx-background-color: #27ae60; -fx-text-fill: white;" text=" Mobilya Ekleme Modu" />
+                        <ChoiceBox fx:id="cbMobilyaSecimi" maxWidth="1.1797693134862315E308" style="-fx-background-color: #ffffff; -fx-mark-color: black; -fx-text-fill: black; -fx-font-weight: bold;" />
+                        <Button fx:id="btnMobilyaSil" maxWidth="1.1797693134862315E308" mnemonicParsing="false" onAction="#handleMobilyaSil" style="-fx-background-color: #e67e22; -fx-text-fill: white;" text=" Mobilya Silme Modu" />
+                    </VBox>
+
+                    <VBox spacing="8.0" style="-fx-border-color: #232d3d; -fx-border-radius: 5; -fx-padding: 10;">
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                            <Label text="Robot Hızı:" style="-fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 12px;" />
+                            <Label fx:id="lblHizDeger" text="1.5x" style="-fx-text-fill: #f1c40f;" />
+                        </HBox>
+                        <Slider fx:id="sliderHiz" max="3.0" min="0.5" value="1.5" />
+                    </VBox>
+
+                    <VBox spacing="8.0" style="-fx-border-color: #232d3d; -fx-border-radius: 5; -fx-padding: 10;">
+                        <Label text="Temizlik Algoritması:" style="-fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 12px;" />
+                        <RadioButton selected="true" text="Rastgele" style="-fx-text-fill: white;">
+                            <toggleGroup><ToggleGroup fx:id="tgAlgoritma" /></toggleGroup>
+                        </RadioButton>
+                        <RadioButton text="Spiral" style="-fx-text-fill: white;" toggleGroup="$tgAlgoritma" />
+                        <RadioButton text="Duvar Takip" style="-fx-text-fill: white;" toggleGroup="$tgAlgoritma" />
+                    </VBox>
+
+                    <VBox spacing="8.0" style="-fx-border-color: #232d3d; -fx-border-radius: 5; -fx-padding: 10;">
+                        <Label text="ROBOT DURUMU" style="-fx-text-fill: #00a8ff; -fx-font-weight: bold; -fx-font-size: 12px;" />
+                        <HBox spacing="5.0">
+                            <Label text="Konum (x,y):" style="-fx-text-fill: #95a5a6;" />
+                            <Label fx:id="lblKonum" text="(0,0)" style="-fx-text-fill: #2ecc71;" />
+                        </HBox>
+                        <HBox spacing="5.0">
+                            <Label text="Yön:" style="-fx-text-fill: #95a5a6;" />
+                            <Label fx:id="lblYon" text="EAST" style="-fx-text-fill: #2ecc71;" />
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="5.0">
+                            <Label text="Batarya:" style="-fx-text-fill: #95a5a6;" />
+                            <Label fx:id="lblBataryaYuzde" text="100%" style="-fx-text-fill: #2ecc71; -fx-font-weight: bold;" />
+                        </HBox>
+                        <ProgressBar fx:id="pbBatarya" maxWidth="1.1797693134862315E308" minHeight="18.0" progress="1.0" style="-fx-accent: #2ecc71; -fx-control-inner-background: white; -fx-border-color: #bdc3c7; -fx-border-radius: 3; -fx-background-radius: 3;" />
+                    </VBox>
+
+                    <VBox spacing="8.0" style="-fx-border-color: #232d3d; -fx-border-radius: 5; -fx-padding: 10;">
+                        <Label text="KONTROLLER" style="-fx-text-fill: #00a8ff; -fx-font-weight: bold; -fx-font-size: 12px;" />
+                        <Button maxWidth="1.1797693134862315E308" mnemonicParsing="false" onAction="#handleBaslat" style="-fx-background-color: #2ecc71; -fx-text-fill: white;" text="▶ Simülasyonu Başlat" />
+                        <Button maxWidth="1.1797693134862315E308" mnemonicParsing="false" onAction="#handleDuraklat" style="-fx-background-color: #e67e22; -fx-text-fill: white;" text="⏸ Duraklat" />
+                        <Button maxWidth="1.1797693134862315E308" mnemonicParsing="false" onAction="#handleSifirla" style="-fx-background-color: #e74c3c; -fx-text-fill: white;" text="⏹ Sıfırla" />
+                        <Button maxWidth="1.1797693134862315E308" mnemonicParsing="false" onAction="#handleIstasyonaDon" style="-fx-background-color: #9b59b6; -fx-text-fill: white;" text="🏠 İstasyona Döndür" />
+                    </VBox>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </left>
+
+    <center>
+        <VBox alignment="CENTER" style="-fx-background-color: #111720; -fx-background-radius: 10;" BorderPane.alignment="CENTER">
+            <BorderPane.margin>
+                <Insets bottom="10.0" left="5.0" right="10.0" top="10.0" />
+            </BorderPane.margin>
+            <padding>
+                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+            </padding>
+            <GridPane fx:id="roomGrid" alignment="CENTER" style="-fx-background-color: #1a222d; -fx-padding: 10; -fx-background-radius: 5;" VBox.vgrow="ALWAYS">
+            </GridPane>
+        </VBox>
+    </center>
+
+    <bottom>
+        <VBox alignment="CENTER" spacing="8.0" style="-fx-background-color: #111720; -fx-background-radius: 10; -fx-padding: 10;" BorderPane.alignment="CENTER">
+            <BorderPane.margin>
+                <Insets bottom="8.0" left="10.0" right="10.0" />
+            </BorderPane.margin>
+            <Label text="TOPLAM ALAN DURUMU" style="-fx-text-fill: #00a8ff; -fx-font-weight: bold; -fx-font-size: 13px;" />
+            <HBox alignment="CENTER" spacing="15.0">
+                <VBox alignment="CENTER" prefWidth="170.0" style="-fx-background-color: #1a222d; -fx-padding: 8; -fx-background-radius: 5; -fx-border-color: #232d3d;">
+                    <Label text="Toplam Oda Alanı:" style="-fx-text-fill: #95a5a6; -fx-font-size: 11px;" />
+                    <Label fx:id="lblToplamAlan" text="280 m²" style="-fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 13px;" />
+                </VBox>
+                <VBox alignment="CENTER" prefWidth="170.0" style="-fx-background-color: #1a222d; -fx-padding: 8; -fx-background-radius: 5; -fx-border-color: #232d3d;">
+                    <Label text="Temizlenen Alan (m²):" style="-fx-text-fill: #95a5a6; -fx-font-size: 11px;" />
+                    <Label fx:id="lblTemizlenenAlan" text="0 m² (0%)" style="-fx-text-fill: #2ecc71; -fx-font-weight: bold; -fx-font-size: 13px;" />
+                </VBox>
+                <VBox alignment="CENTER" prefWidth="170.0" style="-fx-background-color: #1a222d; -fx-padding: 8; -fx-background-radius: 5; -fx-border-color: #232d3d;">
+                    <Label text="Kalan Alan (m²):" style="-fx-text-fill: #95a5a6; -fx-font-size: 11px;" />
+                    <Label fx:id="lblKalanAlan" text="280 m² (100%)" style="-fx-text-fill: #e74c3c; -fx-font-weight: bold; -fx-font-size: 13px;" />
+                </VBox>
+                <VBox alignment="CENTER" prefWidth="170.0" style="-fx-background-color: #1a222d; -fx-padding: 8; -fx-background-radius: 5; -fx-border-color: #232d3d;">
+                    <Label text="Geçen Süre (dk:sn):" style="-fx-text-fill: #95a5a6; -fx-font-size: 11px;" />
+                    <Label fx:id="lblGecenSure" text="00:00" style="-fx-text-fill: #f1c40f; -fx-font-weight: bold; -fx-font-size: 13px;" />
+                </VBox>
+            </HBox>
+        </VBox>
+    </bottom>
+</BorderPane>
